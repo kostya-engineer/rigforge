@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
 import type { Category, CompatibilityStatus, Part } from "@/domain/types";
@@ -19,7 +20,7 @@ export function PartVisual({ part }: { part: Part }) {
   const photo = category === "cpu" ? cpuPhoto : category === "board" ? boardPhoto : photos[category];
   const Icon = categoryIcons[category];
   return <div className={`part-visual part-visual-${category}`}>
-    {photo ? <Image src={`/images/${photo}.webp`} alt="" fill sizes="(max-width: 620px) 92vw, (max-width: 1000px) 45vw, 30vw" />
+    {photo ? <Image src={publicAsset(`/images/${photo}.webp`)} alt="" fill sizes="(max-width: 620px) 92vw, (max-width: 1000px) 45vw, 30vw" />
       : <Icon size={56} strokeWidth={1.1} />}
     <span>{photo ? (cpuPhoto ? "Фото модели" : "Фото категории") : t.categories[category]}</span>
   </div>;

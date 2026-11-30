@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { ArrowUpRight, Cpu, Gpu, MemoryStick } from "lucide-react";
 import { summarize } from "@/domain/builds";
@@ -13,7 +14,7 @@ export function BuildCard({ preset, interactive = false }: { preset: Preset; int
   return (
     <article className={`build-card tone-${preset.tone}`}>
       <div className="build-visual">
-        <Image src={preset.image} alt="" fill sizes="(max-width: 620px) 92vw, (max-width: 950px) 46vw, 31vw" />
+        <Image src={publicAsset(preset.image)} alt="" fill sizes="(max-width: 620px) 92vw, (max-width: 950px) 46vw, 31vw" />
         <span className="pill">{preset.label}</span>
       </div>
       <div className="build-body">

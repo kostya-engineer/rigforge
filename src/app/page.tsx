@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { publicAsset } from "@/lib/public-asset";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Boxes, CircuitBoard, Cpu, Gamepad2, Layers3, Monitor, ShieldCheck, SlidersHorizontal, Wallet, Wrench, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -41,7 +42,7 @@ export default function Home() {
             </div>
           </MotionReveal>
           <div className="hero-visual">
-            <Image src="/images/pc-hero.webp" fill preload alt="Чёрный игровой ПК с прозрачной боковой панелью и голубой подсветкой" sizes="(max-width: 800px) 100vw, 55vw" />
+            <Image src={publicAsset("/images/pc-hero.webp")} fill preload alt="Чёрный игровой ПК с прозрачной боковой панелью и голубой подсветкой" sizes="(max-width: 800px) 100vw, 55vw" />
             <div className="hero-visual-note"><span className="icon-box"><Cpu size={21} /></span><strong>Пример игровой сборки</strong></div>
           </div>
           <div className="hero-bottom"><a href="#advantages"><ArrowDown size={17} /> ВОЗМОЖНОСТИ ПЛАТФОРМЫ</a></div>
@@ -88,7 +89,7 @@ export default function Home() {
 
       <section className="section container-shell">
         <div className="upgrade-banner">
-          <Image src="/images/pc-interior.webp" alt="" fill sizes="(max-width: 700px) 95vw, 58vw" />
+          <Image src={publicAsset("/images/pc-interior.webp")} alt="" fill sizes="(max-width: 700px) 95vw, 58vw" />
           <div>
             <p className="eyebrow"><span /> АПГРЕЙД</p><h2>Обнови свой ПК</h2>
             <p>Укажи текущую сборку, задачу и бюджет. RIGFORGE подберёт совместимые варианты замены из каталога.</p>
