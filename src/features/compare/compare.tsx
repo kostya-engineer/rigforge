@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { GitCompareArrows } from "lucide-react";
 import { useState } from "react";
 import { presets } from "@/data/presets";
@@ -33,7 +34,13 @@ function compareValues(candidate: Candidate): { name: string; value: string; hre
   ];
 }
 
-export function Compare({ initialLeft }: { initialLeft?: string }) {
+export function CompareRoute() {
+  const values = useSearchParams().getAll("left");
+  const initialLeft = values.length === 1 ? values[0] : undefined;
+  return <Compare key={initialLeft} initialLeft={initialLeft} />;
+}
+
+function Compare({ initialLeft }: { initialLeft?: string }) {
   const draft = useBuildStore((state) => state.selection);
   const biosVersion = useBuildStore((state) => state.biosVersion);
   const saved = useBuildStore((state) => state.saved);

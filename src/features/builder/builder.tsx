@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, Search, SearchX } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { CardSkeletons } from "@/components/ui/skeleton";
 import { categoryIcons } from "@/components/category-icon";
 import { partName } from "@/data/parts";
+import { isCategory } from "@/domain/builds";
 import { rankOptions } from "@/domain/selection-check";
 import { categories, type Category, type Part } from "@/domain/types";
 import { t } from "@/i18n";
@@ -17,8 +18,13 @@ import { PartCard } from "@/features/catalog/part-card";
 import { BuildSummary } from "./build-summary";
 import { SavedBuilds } from "./saved-builds";
 
-export function Builder({ category }: { category: Category }) {
-  const router = useRouter();
+export function BuilderRoute() {
+  const values = useSearchParams().getAll("category");
+  const category = values.length === 1 && isCategory(values[0]) ? values[0] : "cpu";
+  return <Builder category={category} />;
+}
+
+function Builder({ category }: { category: Category }) {
   const [query, setQuery] = useState("");
   const [onlyCompatible, setOnlyCompatible] = useState(false);
   const ready = useBuildReady();
@@ -56,7 +62,9 @@ export function Builder({ category }: { category: Category }) {
 
   function pickCategory(key: Category) {
     setQuery("");
-    router.replace(`/builder?category=${key}`, { scroll: false });
+    const url = new URL(window.location.href);
+    url.searchParams.set("category", key);
+    window.history.replaceState(null, "", url);
   }
 
   if (!ready) return <CardSkeletons label="Загрузка черновика сборки" />;
