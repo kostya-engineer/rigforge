@@ -1,0 +1,52 @@
+1:"LoadingBoundaryProvider"
+2:I[7121,[],"$1"]
+3:"$Sreact.fragment"
+4:"static/chunks/500-fc3b64d9ff4a32a7.js"
+5:"static/chunks/850-60ed46f60238af47.js"
+6:"static/chunks/590-771d464cc51fb6f8.js"
+7:"static/chunks/596-f9398287bced531b.js"
+8:"static/chunks/app/layout-e296d50aa042c036.js"
+9:I[2599,["500","$4","850","$5","590","$6","596","$7","177","$8"],"SiteHeader"]
+a:I[7121,[],""]
+b:I[4581,[],""]
+c:"static/chunks/507-30cb8ab53fd6ae1d.js"
+d:"static/chunks/437-d9b1e741e5e0cc93.js"
+e:"static/chunks/987-073ceda04ca90f17.js"
+f:"static/chunks/app/components/%5Bid%5D/page-2827d12ccf06b6db.js"
+10:I[8500,["500","$4","850","$5","590","$6","507","$c","437","$d","987","$e","727","$f"],""]
+11:I[2599,["500","$4","850","$5","590","$6","596","$7","177","$8"],"SiteFooter"]
+12:I[6609,["500","$4","850","$5","590","$6","596","$7","177","$8"],"Toaster"]
+24:"ViewportBoundary"
+25:I[484,[],"$24"]
+26:"MetadataBoundary"
+27:I[484,[],"$26"]
+28:"$Sreact.suspense"
+29:I[6869,[],"IconMark"]
+:HL["/rigforge/_next/static/css/608c25b2aba4bcba.css","style"]
+14:X
+17:X
+17:C
+1a:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$3","c",{"children":[["$","div",null,{"className":"container-shell page-space","children":[["$","$L10",null,{"className":"text-link back-link","href":"/components","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":17,"height":17,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-arrow-left","aria-hidden":"true","children":[["$","path","1l729n",{"d":"m12 19-7-7 7-7"}],["$","path","x3x0zl",{"d":"M19 12H5"}],"$undefined"]}]," К каталогу"]}],["$","header",null,{"className":"page-heading","children":[["$","div",null,{"children":[["$","p",null,{"className":"eyebrow","children":[["$","span",null,{}],"Процессор"]}],["$","h1",null,{"children":"AMD Ryzen 7 5700X"}],["$","p",null,{"children":"Характеристики используемой в конфигураторе модели."}]]}],"$undefined"]}],["$","div",null,{"className":"part-detail","children":[["$","div",null,{"className":"panel detail-visual","children":["$","div",null,{"className":"part-visual part-visual-cpu","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":56,"height":56,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":1.1,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-cpu","aria-hidden":"true","children":[["$","path","1lh1kg",{"d":"M12 20v2"}],["$","path","tus03m",{"d":"M12 2v2"}],["$","path","1rnc9c",{"d":"M17 20v2"}],["$","path","11trls",{"d":"M17 2v2"}],["$","path","1t8f8n",{"d":"M2 12h2"}],["$","path","7oei6x",{"d":"M2 17h2"}],["$","path","asdhe0",{"d":"M2 7h2"}],["$","path","1q8mjw",{"d":"M20 12h2"}],["$","path","1fpfkl",{"d":"M20 17h2"}],["$","path","1o8tra",{"d":"M20 7h2"}],["$","path","4gnj0m",{"d":"M7 20v2"}],["$","path","1i4yhu",{"d":"M7 2v2"}],["$","rect","1vbyd7",{"x":"4","y":"4","width":"16","height":"16","rx":"2"}],["$","rect","z9xiuo",{"x":"8","y":"8","width":"8","height":"8","rx":"1"}],"$undefined"]}],["$","span",null,{"children":"Процессор"}]]}]}],["$","div",null,{"className":"panel detail-panel","children":[["$","h2",null,{"children":"Характеристики"}],["$","dl",null,{"className":"details-list","children":[["$","div","Сокет",{"children":[["$","dt",null,{"children":"Сокет"}],["$","dd",null,{"children":"AM4"}]]}],["$","div","Ядра / потоки",{"children":[["$","dt",null,{"children":"Ядра / потоки"}],["$","dd",null,{"children":"8 / 16"}]]}],["$","div","TDP / базовая мощность",{"children":[["$","dt",null,{"children":"TDP / базовая мощность"}],"$L1b"]}],"$L1c","$L1d","$L1e"]}],false,false,"$L1f","$L20",null,"$L21"]}]]}]]}],null,"$L22"]}],"p":"$@23","v":null,"s":"$14"}}]]
+18:[["children",{"s":{"n":"id","t":"d","k":"ryzen-5700x","s":[]},"h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@19","v":"$17","s":"$14"},"c":"$Q1a"}]]
+15:[["children",{"s":"components","h":96,"d":{"r":["$","$3","c",{"children":[null,["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}]}]]}],"p":"$@16","v":"$17","s":"$14"},"c":"$Q18"}]]
+0:{"t":{"t":{"s":"","h":84,"d":{"r":["$","$L2",null,{"loading":[["$","div","l",{"className":"container-shell page-space","aria-busy":"true","children":[["$","div",null,{"aria-hidden":"true","className":"skeleton mb-5 h-8 w-36"}],["$","div",null,{"aria-hidden":"true","className":"skeleton mb-10 h-16 w-3/5"}],["$","div",null,{"role":"status","aria-label":"Загрузка страницы","className":"card-grid","children":[["$","div","1",{"aria-hidden":"true","className":"skeleton h-60 rounded-2xl"}],["$","div","2",{"aria-hidden":"true","className":"skeleton h-60 rounded-2xl"}],["$","div","3",{"aria-hidden":"true","className":"skeleton h-60 rounded-2xl"}]]}]]}],[],null],"children":["$","$3","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/rigforge/_next/static/css/608c25b2aba4bcba.css","precedence":"next"}]],["$","html",null,{"lang":"ru","className":"dark","children":["$","body",null,{"children":[["$","a",null,{"href":"#main","className":"skip-link","children":"К содержанию"}],["$","$L9",null,{}],["$","main",null,{"id":"main","tabIndex":-1,"children":["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}],"notFound":[["$","div",null,{"className":"container-shell page-space","children":[["$","header",null,{"className":"page-heading","children":[["$","div",null,{"children":[["$","p",null,{"className":"eyebrow","children":[["$","span",null,{}],"Ошибка 404"]}],["$","h1",null,{"children":"Страница не найдена"}],["$","p",null,{"children":"Проверьте адрес или вернитесь на главную."}]]}],"$undefined"]}],["$","$L10",null,{"href":"/","children":[["$","svg",null,{"xmlns":"http://www.w3.org/2000/svg","width":17,"height":17,"viewBox":"0 0 24 24","fill":"none","stroke":"currentColor","strokeWidth":2,"strokeLinecap":"round","strokeLinejoin":"round","className":"lucide lucide-arrow-left","aria-hidden":"true","children":[["$","path","1l729n",{"d":"m12 19-7-7 7-7"}],["$","path","x3x0zl",{"d":"M19 12H5"}],"$undefined"]}]," На главную"],"className":"btn btn-primary btn-md","ref":null}]]}],[]]}]}],["$","$L11",null,{}],["$","$L12",null,{"theme":"dark","position":"top-right","richColors":true,"closeButton":true,"toastOptions":{"closeButtonAriaLabel":"Закрыть уведомление"}}]]}]}]]}]}],"p":"$@13","v":null,"s":"$14"},"c":"$Q15"},"h":{"r":["$","$3","h",{"children":[null,["$","$L25",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L27",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$28",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"AMD Ryzen 7 5700X · RIGFORGE"}],["$","meta","1",{"name":"description","content":"Подбирай комплектующие, проверяй совместимость и создавай идеальную конфигурацию под свой бюджет."}],["$","meta","2",{"property":"og:title","content":"AMD Ryzen 7 5700X · RIGFORGE"}],["$","meta","3",{"property":"og:description","content":"Подбирай комплектующие, проверяй совместимость и создавай идеальную конфигурацию под свой бюджет."}],["$","meta","4",{"property":"og:site_name","content":"RIGFORGE"}],["$","meta","5",{"property":"og:locale","content":"ru_UZ"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary"}],["$","meta","8",{"name":"twitter:title","content":"AMD Ryzen 7 5700X · RIGFORGE"}],["$","meta","9",{"name":"twitter:description","content":"Подбирай комплектующие, проверяй совместимость и создавай идеальную конфигурацию под свой бюджет."}],["$","link","10",{"rel":"icon","href":"/rigforge/icon.svg?17b20d8d61965560","type":"image/svg+xml","sizes":"any"}],["$","$L29","11",{}]]}]}],null]}],null]}],"p":"$@2a","v":null,"s":"$14"}},"a":"$@2b","u":"$@2c","b":"VxLZ7Uo7lbmt63-1pXSj0"}
+2d:I[4900,["500","$4","850","$5","590","$6","507","$c","437","$d","987","$e","727","$f"],"AddPart"]
+2e:I[484,[],"OutletBoundary"]
+1b:["$","dd",null,{"children":"65 Вт"}]
+1c:["$","div","Лимит мощности",{"children":[["$","dt",null,{"children":"Лимит мощности"}],["$","dd",null,{"children":"Не подтверждено"}]]}]
+1d:["$","div","Память",{"children":[["$","dt",null,{"children":"Память"}],["$","dd",null,{"children":"DDR4"}]]}]
+1e:["$","div","Чипсеты",{"children":[["$","dt",null,{"children":"Чипсеты"}],["$","dd",null,{"children":"A520, B450, B550, X470, X570"}]]}]
+1f:["$","ul",null,{"className":"part-sources","children":[["$","li","https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5700x.html",{"children":["$","a",null,{"className":"text-link","href":"https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5700x.html","children":["Данные производителя",""]}]}]]}]
+20:["$","p",null,{"className":"detail-price","children":[["$","small",null,{"children":"Цена отсутствует"}],["$","strong",null,{"children":"—"}]]}]
+21:["$","$L2d",null,{"part":{"id":"ryzen-5700x","category":"cpu","brand":"AMD","name":"Ryzen 7 5700X","price":{"amount":null,"currency":"UZS","source":null,"updatedAt":null,"isEstimated":false},"specs":{"socket":"AM4","cores":8,"threads":16,"tdpW":65,"watts":null,"memory":["DDR4"],"chipsets":["A520","B450","B550","X470","X570"]},"sources":["https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5700x.html"]}}]
+22:["$","$L2e",null,{"children":["$","$28",null,{"name":"Next.MetadataOutlet","children":"$@2f"}]}]
+14:300
+2f:null
+2c:true
+14:C
+2b:0
+19:"$undefined"
+16:"$undefined"
+13:"$undefined"
+2a:"$undefined"
+23:"$undefined"
