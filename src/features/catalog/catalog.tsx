@@ -21,11 +21,11 @@ export function Catalog() {
   const pool = parts.filter((part) => category === "all" || part.category === category);
   const brands = [...new Set(pool.map((part) => part.brand))].sort();
   const match = query.trim().toLocaleLowerCase();
-  const results = pool.filter((part) => (!brand || part.brand === brand) && (!limit || part.price <= Number(limit))
+  const results = pool.filter((part) => (!brand || part.brand === brand) && (!limit || (part.price.amount !== null && part.price.amount <= Number(limit)))
     && `${partName(part)} ${t.categories[part.category]}`.toLocaleLowerCase().includes(match));
 
-  if (sort === "price-asc") results.sort((a, b) => a.price - b.price);
-  if (sort === "price-desc") results.sort((a, b) => b.price - a.price);
+  if (sort === "price-asc") results.sort((a, b) => (a.price.amount ?? Infinity) - (b.price.amount ?? Infinity));
+  if (sort === "price-desc") results.sort((a, b) => (b.price.amount ?? -Infinity) - (a.price.amount ?? -Infinity));
   if (sort === "name") results.sort((a, b) => partName(a).localeCompare(partName(b), "ru"));
 
   function reset() {

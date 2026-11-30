@@ -8,15 +8,17 @@ import { useBuildReady, useBuildStore } from "@/store/build-store";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
-export function UseSelection({ selection, label = "Открыть в конфигураторе" }: { selection: Selection; label?: string }) {
+export function UseSelection({ selection, biosVersion, label = "Открыть в конфигураторе" }: { selection: Selection; biosVersion?: string; label?: string }) {
   const router = useRouter();
   const ready = useBuildReady();
   const draft = useBuildStore((state) => state.selection);
+  const draftBios = useBuildStore((state) => state.biosVersion);
+  const targetBios = biosVersion ?? (draft.board === selection.board ? draftBios : "");
   const replace = useBuildStore((state) => state.replace);
-  const wouldReplace = categories.some((category) => draft[category] !== undefined && draft[category] !== selection[category]);
+  const wouldReplace = categories.some((category) => draft[category] !== undefined && draft[category] !== selection[category]) || (Boolean(draftBios) && draftBios !== targetBios);
 
   function open() {
-    replace(selection);
+    replace(selection, targetBios);
     toast.success("Сборка загружена");
     router.push("/builder");
   }

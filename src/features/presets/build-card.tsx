@@ -2,13 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Cpu, Gpu, MemoryStick } from "lucide-react";
 import { summarize } from "@/domain/builds";
-import { money } from "@/i18n";
+import { totalLabel, totalText } from "@/i18n/prices";
 import type { Preset } from "@/domain/types";
 import { Button } from "@/components/ui/button";
 import { UseSelection } from "./use-selection";
 
 export function BuildCard({ preset, interactive = false }: { preset: Preset; interactive?: boolean }) {
-  const { selected, total } = summarize(preset.selection);
+  const cost = summarize(preset.selection);
+  const { selected } = cost;
   return (
     <article className={`build-card tone-${preset.tone}`}>
       <div className="build-visual">
@@ -24,7 +25,7 @@ export function BuildCard({ preset, interactive = false }: { preset: Preset; int
           <li><MemoryStick /> {selected.ram?.specs.capacityGb} ГБ {selected.ram?.specs.memory}</li>
         </ul>
         <div className="build-bottom">
-          <div><small>Примерная стоимость</small><strong>{money(total)}</strong></div>
+          <div><small>{totalLabel(cost)}</small><strong>{totalText(cost)}</strong></div>
           {interactive ? <Link href={`/compare?left=preset:${preset.id}`} className="text-link">Сравнить <ArrowUpRight size={14} /></Link>
             : <Button asChild variant="outline" size="icon"><Link href={`/builds#${preset.id}`} aria-label={`Подробнее о ${preset.name}`}><ArrowUpRight size={17} /></Link></Button>}
         </div>

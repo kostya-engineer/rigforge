@@ -8,8 +8,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { CardSkeletons } from "@/components/ui/skeleton";
 import { categoryIcons } from "@/components/category-icon";
-import { parts, partName } from "@/data/parts";
-import { checkCompatibility } from "@/domain/compatibility";
+import { partName } from "@/data/parts";
+import { rankOptions } from "@/domain/selection-check";
 import { categories, type Category, type Part } from "@/domain/types";
 import { t } from "@/i18n";
 import { useBuildReady, useBuildStore } from "@/store/build-store";
@@ -23,11 +23,22 @@ export function Builder({ category }: { category: Category }) {
   const [onlyCompatible, setOnlyCompatible] = useState(false);
   const ready = useBuildReady();
   const selection = useBuildStore((state) => state.selection);
+  const biosVersion = useBuildStore((state) => state.biosVersion);
   const setPart = useBuildStore((state) => state.setPart);
   const removePart = useBuildStore((state) => state.removePart);
-  const options = parts.filter((part) => part.category === category && partName(part).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))
-    .filter((part) => !onlyCompatible || !checkCompatibility({ ...selection, [category]: part.id }).issues.some((issue) =>
-      issue.severity === "error" && (issue.categories.includes(category) || issue.id === "psu-capacity")));
+  const ranked = rankOptions(category, selection, biosVersion);
+  const hasReference = categories.some((key) => key !== category && selection[key]);
+  const options = ranked.filter(({ part, status }) =>
+    (!onlyCompatible || status === "COMPATIBLE") && partName(part).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const hasConflict = ranked.some(({ part, status }) => selection[category] === part.id && status === "INCOMPATIBLE");
+  const alternatives = hasConflict
+    ? ranked.filter(({ part, status, issues }) => part.id !== selection[category] &&
+      (status === "COMPATIBLE" || (status === "WARNING" && issues.every((issue) => issue.id.startsWith("cpu-bios")))))
+      .filter(({ status }) => !onlyCompatible || status === "COMPATIBLE").slice(0, 3)
+    : [];
+  const memoryGuide = category === "ram" && selection.board
+    ? ranked.find(({ status }) => status === "COMPATIBLE")?.part
+    : undefined;
 
   function choose(part: Part) {
     if (selection[part.category] === part.id) {
@@ -65,11 +76,18 @@ export function Builder({ category }: { category: Category }) {
           <h2 id="builder-options">{t.categories[category]}</h2>
           <div className="builder-controls">
             <label className="field search-field"><span className="sr-only">Поиск модели</span><Search size={17} /><input type="search" placeholder="Поиск модели" value={query} onChange={(event) => setQuery(event.target.value)} /></label>
-            <label className="check-label"><input type="checkbox" checked={onlyCompatible} onChange={(event) => setOnlyCompatible(event.target.checked)} /> Без конфликтов с выбором</label>
+            <label className="check-label"><input type="checkbox" checked={onlyCompatible} onChange={(event) => setOnlyCompatible(event.target.checked)} /> Только совместимые компоненты</label>
           </div>
+          {category === "board" && selection.cpu && <p className="summary-note">Платы отсортированы по результату проверки с выбранным процессором. Для подтверждения BIOS выбери плату и укажи установленную версию.</p>}
+          {memoryGuide?.category === "ram" && <p className="summary-note">Подходящий тип памяти — {memoryGuide.specs.memory}.</p>}
+          {alternatives.length > 0 && <div className="builder-alternatives panel"><strong>Варианты замены</strong>
+            {alternatives.map(({ part, status }) => <Button key={part.id} size="sm" variant="outline" onClick={() => choose(part)}>{partName(part)}{status === "WARNING" ? " · проверь BIOS" : ""}</Button>)}
+          </div>}
+          {category === "cpu" && selection.cpu && <Button variant="outline" size="sm" className="mt-2" onClick={() => pickCategory("board")}>Подобрать материнскую плату <ArrowRight size={15} /></Button>}
           <p className="result-line" role="status">Вариантов: {options.length}</p>
-          {options.length > 0 ? <div className="builder-grid">{options.map((part) => <PartCard part={part} chosen={selection[category] === part.id} key={part.id} onChoose={() => choose(part)} />)}</div>
-            : <div className="empty panel"><SearchX size={27} /><h3>Нет подходящих моделей</h3><p>Измени запрос или отключи фильтр совместимости.</p><Button variant="outline" onClick={() => { setQuery(""); setOnlyCompatible(false); }}>Сбросить</Button></div>}
+          {options.length > 0 ? <div className="builder-grid">{options.map(({ part, status, issues }) => <PartCard part={part} chosen={selection[category] === part.id} key={part.id} onChoose={() => choose(part)}
+              assessment={hasReference ? { status, message: issues.find((issue) => issue.status === status)?.message } : undefined} />)}</div>
+            : <div className="empty panel"><SearchX size={27} /><h3>Нет подходящих моделей</h3><p>{onlyCompatible ? "Показаны только позиции с подтверждёнными проверками. Уточни выбранные детали или отключи фильтр, чтобы увидеть варианты с предупреждениями." : "Измени запрос."}</p><Button variant="outline" onClick={() => { setQuery(""); setOnlyCompatible(false); }}>Сбросить</Button></div>}
         </section>
         <BuildSummary selection={selection} onRemove={remove} onCategory={pickCategory} />
       </div>

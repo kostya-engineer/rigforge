@@ -8,7 +8,8 @@ import { CardSkeletons } from "@/components/ui/skeleton";
 import { parts, partName } from "@/data/parts";
 import { presets } from "@/data/presets";
 import { summarize } from "@/domain/builds";
-import { checkCompatibility } from "@/domain/compatibility";
+import { checkSelection } from "@/domain/selection-check";
+import { priceLabel, priceText } from "@/i18n/prices";
 import { categories, type Goal, type Selection } from "@/domain/types";
 import { suggestUpgrades } from "@/domain/upgrade";
 import { money, t } from "@/i18n";
@@ -21,6 +22,7 @@ type Result = { options: ReturnType<typeof suggestUpgrades>; budget: number };
 export function Upgrade() {
   const ready = useBuildReady();
   const draft = useBuildStore((state) => state.selection);
+  const draftBios = useBuildStore((state) => state.biosVersion);
   const saved = useBuildStore((state) => state.saved);
   const [source, setSource] = useState("manual");
   const [manual, setManual] = useState<Selection>({});
@@ -28,20 +30,22 @@ export function Upgrade() {
   const [budget, setBudget] = useState("4000000");
   const [result, setResult] = useState<Result>();
   const sources = [
-    ...presets.map((preset) => ({ id: `preset:${preset.id}`, name: preset.name, selection: preset.selection })),
-    ...saved.map((build) => ({ id: `saved:${build.id}`, name: `Сохранено · ${build.name}`, selection: build.selection })),
-    ...(summarize(draft).count ? [{ id: "draft", name: "Текущая сборка", selection: draft }] : []),
+    ...presets.map((preset) => ({ id: `preset:${preset.id}`, name: preset.name, selection: preset.selection, biosVersion: "" })),
+    ...saved.map((build) => ({ id: `saved:${build.id}`, name: `Сохранено · ${build.name}`, selection: build.selection, biosVersion: build.biosVersion ?? "" })),
+    ...(summarize(draft).count ? [{ id: "draft", name: "Текущая сборка", selection: draft, biosVersion: draftBios }] : []),
   ];
   const base = sources.find((item) => item.id === source);
   const selection = base?.selection ?? manual;
-  const compatibility = checkCompatibility(selection);
+  const biosVersion = base?.biosVersion ?? "";
+  const compatibility = checkSelection(selection, biosVersion);
+  const hasConflict = compatibility.status === "INCOMPATIBLE";
   const { count } = summarize(selection);
 
   function analyze(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const amount = Number(budget);
-    if (compatibility.valid && compatibility.complete && Number.isSafeInteger(amount) && amount > 0) {
-      setResult({ options: suggestUpgrades(selection, goal, amount), budget: amount });
+    if (!hasConflict && compatibility.complete && Number.isSafeInteger(amount) && amount > 0) {
+      setResult({ options: suggestUpgrades(selection, goal, amount, biosVersion), budget: amount });
     }
   }
 
@@ -65,10 +69,11 @@ export function Upgrade() {
           }}>{goals.map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
           <label className="field"><span>Бюджет на замену, UZS</span><input type="number" min="1" step="1" inputMode="numeric" required value={budget} onChange={(event) => setBudget(event.target.value)} /></label>
         </div>
-        {!compatibility.valid && <div className="compat error" role="status"><div><strong>{t.builder.conflict}</strong><ul>{compatibility.issues.filter((issue) => issue.severity === "error").map((issue) => <li key={issue.id}>{issue.message}</li>)}</ul></div></div>}
+        {hasConflict && <div className="compat error" role="status"><div><strong>{t.builder.conflict}</strong><ul>{compatibility.issues.filter((issue) => issue.status === "INCOMPATIBLE").map((issue) => <li key={issue.id}>{issue.message}</li>)}</ul></div></div>}
+        {compatibility.complete && !hasConflict && compatibility.status !== "COMPATIBLE" && <p className="fine-print">В исходной сборке есть непроверенные параметры. Подбор учитывает известные ограничения.</p>}
         {!compatibility.complete && <p className="fine-print" role="status">Укажи все компоненты для проверки замены. Выбрано {count} из {categories.length}.</p>}
-        {base && (!compatibility.complete || !compatibility.valid) && <Link className="text-link" href="/builder">Открыть конфигуратор <ArrowRight size={16} /></Link>}
-        <Button type="submit" disabled={!compatibility.complete || !compatibility.valid || !Number.isSafeInteger(Number(budget)) || Number(budget) <= 0}><SlidersHorizontal size={18} /> Подобрать апгрейд</Button>
+        {base && (!compatibility.complete || hasConflict) && <Link className="text-link" href="/builder">Открыть конфигуратор <ArrowRight size={16} /></Link>}
+        <Button type="submit" disabled={!compatibility.complete || hasConflict || !Number.isSafeInteger(Number(budget)) || Number(budget) <= 0}><SlidersHorizontal size={18} /> Подобрать апгрейд</Button>
       </form>
       <section className="upgrade-results" aria-labelledby="upgrade-results-heading">
         <h2 id="upgrade-results-heading">Варианты замены</h2>
@@ -79,8 +84,8 @@ export function Upgrade() {
             {result.options.map(({ part, previous, reason, selection }) => <article className="panel upgrade-card" key={part.id}>
               <p className="card-overline">{t.categories[part.category]}</p><h3><Link href={`/components/${part.id}`}>{partName(part)}</Link></h3>
               <p className="muted">Вместо {partName(previous)}. {reason}</p>
-              <div><p className="detail-price"><small>Примерная цена</small><strong>{money(part.price)}</strong></p>
-                <UseSelection selection={selection} label="Примерить замену" /></div>
+              <div><p className="detail-price"><small>{priceLabel(part.price)}</small><strong>{priceText(part.price)}</strong></p>
+                <UseSelection selection={selection} biosVersion={biosVersion} label="Примерить замену" /></div>
             </article>)}
           </>}
       </section>

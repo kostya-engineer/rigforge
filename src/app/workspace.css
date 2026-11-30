@@ -27,6 +27,18 @@
 .part-card { min-width: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: 13px; transition: border-color .2s, box-shadow .2s; }
 .part-card:hover { border-color: #486987; box-shadow: 0 10px 22px #0306094f; }
 .part-card.is-chosen { border-color: #369bc7; }
+.part-card.part-conflict { border-color: #854955; }
+.selection-list li.selection-conflict { background: #35222e; border-color: #854955; }
+.selection-conflict .selection-jump small, .issue-error { color: #fecdd3; }
+.issue-warning { color: #fde094; }
+.issue-good { color: #a7f3d0; }
+.issue-pending, .summary-note { color: var(--muted); }
+.part-assessment, .summary-note { font-size: .75rem; line-height: 1.5; }
+.part-assessment p { margin-top: 3px; }
+.conflict-actions, .builder-alternatives { display: flex; flex-wrap: wrap; gap: 6px; }
+.builder-alternatives { align-items: center; padding: 8px; margin-block: 10px 4px; }
+.builder-alternatives > strong { flex-basis: 100%; font-size: .8rem; }
+.part-sources { margin-block: 10px; }
 .part-card > a { display: block; }
 .part-card > a:focus-visible { outline-offset: -3px; }
 .part-visual { height: 128px; display: flex; align-items: center; justify-content: center; position: relative; isolation: isolate; overflow: hidden; color: #82c7ef; background: radial-gradient(ellipse at 52% 32%,#1b324a,#0b1420 78%); }

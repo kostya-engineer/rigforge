@@ -5,7 +5,7 @@ import { Bookmark, FolderOpen, Save, Trash2 } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { summarize } from "@/domain/builds";
-import { money } from "@/i18n";
+import { totalText } from "@/i18n/prices";
 import { useBuildStore } from "@/store/build-store";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
@@ -48,11 +48,11 @@ export function SavedBuilds() {
       <h2 id="saved-heading"><Bookmark size={21} /> Сохранённые сборки</h2>
       {saved.length === 0 ? <div className="saved-empty"><FolderOpen size={24} /><p>Здесь появятся сборки, которые ты сохранишь.</p></div>
         : <ul className="saved-list">{saved.map((build) => {
-          const { count, total } = summarize(build.selection);
+          const cost = summarize(build.selection);
           return <li key={build.id}>
-            <div><strong>{build.name}</strong><small>{count} из 8 · {money(total)}</small></div>
+            <div><strong>{build.name}</strong><small>{cost.count} из 8 · {totalText(cost)}{cost.missingPrices ? " · неполная сумма" : ""}</small></div>
             <div className="saved-actions">
-              <UseSelection selection={build.selection} label="Загрузить" />
+              <UseSelection selection={build.selection} biosVersion={build.biosVersion ?? ""} label="Загрузить" />
               <Button asChild variant="outline"><Link href={`/compare?left=saved:${build.id}`}>Сравнить</Link></Button>
               <Dialog>
                 <DialogTrigger asChild><Button size="icon" variant="ghost" aria-label={`Удалить ${build.name}`}><Trash2 size={17} /></Button></DialogTrigger>

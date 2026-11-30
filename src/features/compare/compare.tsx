@@ -6,23 +6,26 @@ import { useState } from "react";
 import { presets } from "@/data/presets";
 import { partName } from "@/data/parts";
 import { summarize } from "@/domain/builds";
-import { checkCompatibility } from "@/domain/compatibility";
+import { checkSelection } from "@/domain/selection-check";
+import { resultLabels } from "@/features/builder/status";
+import { totalText } from "@/i18n/prices";
 import { categories, type Selection } from "@/domain/types";
 import { money, t } from "@/i18n";
 import { useBuildReady, useBuildStore } from "@/store/build-store";
 import { Button } from "@/components/ui/button";
 import { CardSkeletons } from "@/components/ui/skeleton";
 
-type Candidate = { id: string; name: string; selection: Selection };
+type Candidate = { id: string; name: string; selection: Selection; biosVersion?: string };
 
 function compareValues(candidate: Candidate): { name: string; value: string; href?: string }[] {
-  const { selected, count, total, watts, recommendedPsu } = summarize(candidate.selection);
-  const { issues, complete, valid } = checkCompatibility(candidate.selection);
+  const cost = summarize(candidate.selection);
+  const { selected, watts, recommendedPsu, powerComplete } = cost;
+  const { status } = checkSelection(candidate.selection, candidate.biosVersion);
   return [
-    { name: "Примерная стоимость", value: money(total) },
-    { name: "Расчётная нагрузка", value: `≈ ${watts} Вт` },
+    { name: "Стоимость", value: `${totalText(cost)}${cost.missingPrices ? " (неполная сумма)" : ""}` },
+    { name: "Расчётная нагрузка", value: watts ? `≈ ${watts} Вт${powerComplete ? "" : " (неполная оценка)"}` : "—" },
     { name: "БП с запасом", value: watts ? `от ${recommendedPsu} Вт` : "—" },
-    { name: "Совместимость", value: !valid ? t.builder.conflict : issues.length ? "Есть замечания" : complete ? t.builder.compatible : `${count} из ${categories.length} компонентов` },
+    { name: "Совместимость", value: resultLabels[status] },
     ...categories.map((category) => {
       const part = selected[category];
       return { name: t.categories[category], value: part ? partName(part) : "—", href: part && `/components/${part.id}` };
@@ -32,6 +35,7 @@ function compareValues(candidate: Candidate): { name: string; value: string; hre
 
 export function Compare({ initialLeft }: { initialLeft?: string }) {
   const draft = useBuildStore((state) => state.selection);
+  const biosVersion = useBuildStore((state) => state.biosVersion);
   const saved = useBuildStore((state) => state.saved);
   const ready = useBuildReady();
   const [leftId, setLeftId] = useState(initialLeft ?? "preset:spark");
@@ -39,15 +43,17 @@ export function Compare({ initialLeft }: { initialLeft?: string }) {
   const [differences, setDifferences] = useState(false);
   const options: Candidate[] = [
     ...presets.map((preset) => ({ id: `preset:${preset.id}`, name: `${preset.name} · ${preset.title}`, selection: preset.selection })),
-    ...saved.map((build) => ({ id: `saved:${build.id}`, name: `Сохранено · ${build.name}`, selection: build.selection })),
+    ...saved.map((build) => ({ id: `saved:${build.id}`, name: `Сохранено · ${build.name}`, selection: build.selection, biosVersion: build.biosVersion })),
   ];
-  if (summarize(draft).count) options.push({ id: "draft", name: "Текущая сборка", selection: draft });
+  if (summarize(draft).count) options.push({ id: "draft", name: "Текущая сборка", selection: draft, biosVersion });
   const left = options.find(({ id }) => id === leftId) ?? options[0];
   const right = options.find(({ id }) => id === rightId) ?? options.find(({ id }) => id !== left.id) ?? options[0];
   const rightValues = compareValues(right);
   const rows = compareValues(left).map((item, index) => ({ left: item, right: rightValues[index] }))
     .filter((row) => !differences || row.left.value !== row.right.value);
-  const priceDifference = summarize(right.selection).total - summarize(left.selection).total;
+  const leftCost = summarize(left.selection);
+  const rightCost = summarize(right.selection);
+  const priceDifference = !leftCost.priced || !rightCost.priced || leftCost.missingPrices || rightCost.missingPrices ? null : rightCost.total - leftCost.total;
 
   if (!ready) return <CardSkeletons label="Загрузка сборок" />;
 
@@ -65,7 +71,7 @@ export function Compare({ initialLeft }: { initialLeft?: string }) {
           {[row.left, row.right].map((cell, index) => <td key={index}>{cell.href ? <Link href={cell.href}>{cell.value}</Link> : cell.value}</td>)}
         </tr>)}</tbody>
       </table></div> : <div className="panel empty"><GitCompareArrows size={28} /><h2>Различий нет</h2><p>Выбери другую конфигурацию или покажи все параметры.</p><Button variant="outline" onClick={() => setDifferences(false)}>Показать все параметры</Button></div>}
-      <p className="fine-print" role="status">{priceDifference === 0 ? "Примерная стоимость сборок совпадает." : `Вторая сборка ${priceDifference > 0 ? "дороже" : "дешевле"} на ${money(Math.abs(priceDifference))}.`}</p>
+      <p className="fine-print" role="status">{priceDifference === null ? "Для сравнения стоимости нужны цены всех выбранных деталей." : priceDifference === 0 ? "Примерная стоимость сборок совпадает." : `По смете вторая сборка ${priceDifference > 0 ? "дороже" : "дешевле"} на ${money(Math.abs(priceDifference))}.`}</p>
     </>
   );
 }
